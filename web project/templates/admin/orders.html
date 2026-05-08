@@ -1,0 +1,55 @@
+{% extends "index.html" %}
+{% block content %}
+<h2 class="text-center mb-4 text-white">📋 إدارة الطلبات</h2>
+
+{% for data in orders_data %}
+<div class="card mb-4">
+    <div class="card-header bg-white fw-bold">
+        <i class="bi bi-receipt"></i> طلب #{{ data['order']['id'] }}
+        <small class="text-muted mx-2">{{ data['order']['created_at'][:19] }}</small>
+        <span class="float-start">
+            <form action="/admin/update-order-status/{{ data['order']['id'] }}" method="POST" class="d-inline">
+                <select name="status" class="form-select form-select-sm d-inline-block" style="width: auto;">
+                    <option value="pending" {% if data['order']['status'] == 'pending' %}selected{% endif %}>⏳ قيد الانتظار</option>
+                    <option value="shipped" {% if data['order']['status'] == 'shipped' %}selected{% endif %}>🚚 تم الشحن</option>
+                    <option value="completed" {% if data['order']['status'] == 'completed' %}selected{% endif %}>✅ مكتمل</option>
+                    <option value="cancelled" {% if data['order']['status'] == 'cancelled' %}selected{% endif %}>❌ ملغي</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary">تحديث</button>
+            </form>
+        </span>
+    </div>
+    <div class="card-body">
+        <p><strong>📧 البريد الإلكتروني:</strong> {{ data['order']['email'] }}</p>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>المنتج</th>
+                        <th>السعر</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in data['items'] %}
+                    <tr>
+                        <td>{{ item['product_name'] }}</td>
+                        <td>{{ "%.2f"|format(item['price']) }} $</td>
+                        <td>{{ item['quantity'] }}</td>
+                        <td>{{ "%.2f"|format(item['price'] * item['quantity']) }} $</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="fw-bold table-success">
+                        <td colspan="3" class="text-end">الإجمالي الكلي:</td>
+                        <td class="text-success">{{ "%.2f"|format(data['order']['total_amount']) }} $</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

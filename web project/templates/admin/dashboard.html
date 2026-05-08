@@ -1,0 +1,73 @@
+{% extends "index.html" %}
+{% block content %}
+<h2 class="text-center mb-4 text-white">👑 لوحة تحكم الأدمن</h2>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="bi bi-people-fill" style="color: #6366f1;"></i>
+            <h3>{{ total_users }}</h3>
+            <p class="text-muted">المستخدمين</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="bi bi-box-seam" style="color: #10b981;"></i>
+            <h3>{{ total_products }}</h3>
+            <p class="text-muted">المنتجات</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="bi bi-cart-check" style="color: #f59e0b;"></i>
+            <h3>{{ total_orders }}</h3>
+            <p class="text-muted">الطلبات</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="bi bi-currency-dollar" style="color: #ef4444;"></i>
+            <h3>{{ "%.2f"|format(total_revenue) }} $</h3>
+            <p class="text-muted">الإيرادات</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-bold">
+        <i class="bi bi-clock-history"></i> آخر الطلبات
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td>{{ order['id'] }}</td>
+                        <td>{{ order['email'] }}</td>
+                        <td class="fw-bold text-success">{{ "%.2f"|format(order['total_amount']) }} $</td>
+                        <td>
+                            <span class="badge {% if order['status'] == 'completed' %}bg-success{% elif order['status'] == 'pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                {{ order['status'] }}
+                            </span>
+                        </td>
+                        <td>{{ order['created_at'][:10] }}</td>
+                        <td><a href="/admin/orders" class="btn btn-sm btn-outline-primary">عرض</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

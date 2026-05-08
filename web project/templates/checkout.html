@@ -1,0 +1,40 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">💳 إتمام الطلب</h3>
+                
+                <div class="mb-4">
+                    <h5>🛍️ منتجاتك:</h5>
+                    {% for item in cart_items %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>{{ item['name'] }} × {{ item['quantity'] }}</span>
+                        <span>{{ "%.2f"|format(item['price'] * item['quantity']) }} $</span>
+                    </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>الإجمالي:</span>
+                        <span class="text-success fs-5">{{ "%.2f"|format(total * 1.14) }} $</span>
+                    </div>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">📍 عنوان التوصيل</label>
+                        <input type="text" class="form-control" placeholder="أدخل عنوانك بالكامل" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">📞 رقم الهاتف</label>
+                        <input type="tel" class="form-control" placeholder="أدخل رقم هاتفك" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">✅ تأكيد الطلب</button>
+                    <a href="/cart" class="btn btn-light border w-100 mt-2">🔙 رجوع للسلة</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
